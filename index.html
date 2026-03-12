@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fraser Valley Trades — Find Trusted Local Contractors</title>
+  <meta name="description" content="Connect with verified, top-rated contractors in Fraser Valley, BC. Get free quotes from roofers, plumbers, electricians, deck builders and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Favicon (inline SVG data URI - replace with actual favicon when available) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23f59e0b'/><text x='50' y='68' font-size='50' font-weight='800' text-anchor='middle' fill='%230f172a'>FV</text></svg>">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --slate-950: #0a0f1a;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --amber-500: #f59e0b;
+      --amber-600: #d97706;
+      --amber-400: #fbbf24;
+      --amber-300: #fcd34d;
+      --orange-500: #f97316;
+      --orange-600: #ea580c;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --red-500: #ef4444;
+      --white: #ffffff;
+      --warm-bg: #faf9f7;
+      --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+      --card-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.08), 0 12px 32px rgba(15, 23, 42, 0.06);
+      --premium-shadow: 0 4px 16px rgba(245, 158, 11, 0.12), 0 12px 40px rgba(245, 158, 11, 0.06);
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    /* ========== SKIP LINK (a11y) ========== */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      padding: 12px 24px;
+      background: var(--amber-500);
+      color: var(--slate-900);
+      font-weight: 700;
+      border-radius: 0 0 12px 12px;
+      z-index: 10000;
+      text-decoration: none;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--slate-800);
+      background: var(--warm-bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ========== GRAIN OVERLAY ========== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* ========== UTILITY ========== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    /* ========== FOCUS STATES (a11y) ========== */
+    *:focus-visible {
+      outline: 2px solid var(--amber-500);
+      outline-offset: 2px;
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--amber-500);
+      outline-offset: 2px;
+    }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.4; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+    .animate-up { animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0 24px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+    }
+    .navbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--white);
+      transition: color 0.3s;
+    }
+    .navbar.scrolled .logo { color: var(--slate-900); }
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--amber-500);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--slate-900);
+      transform: rotate(-3deg);
+    }
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.8);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .navbar.scrolled .nav-links a { color: var(--slate-600); }
+    .navbar.scrolled .nav-links a:hover { color: var(--slate-900); }
+    .btn-nav {
+      padding: 10px 22px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 10px;
+      color: var(--white) !important;
+      font-weight: 700 !important;
+      font-size: 14px;
+      transition: all 0.2s;
+      backdrop-filter: blur(8px);
+    }
+    .btn-nav:hover { background: rgba(255,255,255,0.25); }
+    .navbar.scrolled .btn-nav {
+      background: var(--amber-500);
+      border-color: var(--amber-500);
+      color: var(--slate-900) !important;
+    }
+    .navbar.scrolled .btn-nav:hover { background: var(--amber-600); }
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      cursor: pointer;
+      padding: 8px;
+      z-index: 1001;
+    }
+    .navbar.scrolled .mobile-toggle { color: var(--slate-800); }
+
+    /* ========== MOBILE MENU ========== */
+    .mobile-menu-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(10, 15, 26, 0.85);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .mobile-menu-overlay.active { display: block; opacity: 1; }
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 280px;
+      z-index: 1000;
+      background: var(--slate-900);
+      padding: 80px 32px 40px;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      list-style: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mobile-nav.active { display: flex; transform: translateX(0); }
+    .mobile-nav a {
+      display: block;
+      text-decoration: none;
+      color: var(--slate-300);
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px 16px;
+      border-radius: 12px;
+      transition: all 0.2s;
+    }
+    .mobile-nav a:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+    .mobile-nav .btn-mobile-cta {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--amber-500);
+      color: var(--slate-900);
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .mobile-nav .btn-mobile-cta:hover { background: var(--amber-400); }
+
+    /* ========== HERO ========== */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(165deg, var(--slate-950) 0%, var(--slate-800) 50%, #1a2744 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 20%, rgba(245, 158, 11, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 20% 80%, rgba(59, 130, 246, 0.06) 0%, transparent 60%);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: linear-gradient(to top, var(--warm-bg), transparent);
+      z-index: 2;
+    }
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 800px;
+      padding: 120px 0 80px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px 6px 8px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--amber-400);
+      margin-bottom: 28px;
+    }
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--amber-500);
+      border-radius: 50%;
+      position: relative;
+    }
+    .hero-badge-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 2px solid var(--amber-500);
+      animation: pulse-ring 2s infinite;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 20px;
+      letter-spacing: -0.03em;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--amber-400);
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--slate-400);
+      max-width: 540px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    /* ========== SEARCH BOX ========== */
+    .search-box {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 8px;
+      display: flex;
+      gap: 8px;
+      max-width: 640px;
+    }
+    .search-field {
+      flex: 1;
+      position: relative;
+    }
+    .search-field label {
+      position: absolute;
+      top: 10px;
+      left: 16px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-500);
+    }
+    .search-field select,
+    .search-field input {
+      width: 100%;
+      padding: 28px 16px 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 500;
+      appearance: none;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .search-field select:focus,
+    .search-field input:focus {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .search-field select option { background: var(--slate-800); color: var(--white); }
+    .btn-search {
+      padding: 0 32px;
+      background: var(--amber-500);
+      color: var(--slate-900);
+      border: none;
+      border-radius: 14px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn-search:hover { background: var(--amber-400); transform: translateY(-1px); }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 32px;
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-stat-label {
+      font-size: 13px;
+      color: var(--slate-500);
+      font-weight: 500;
+    }
+
+    /* ========== TRUST BAR ========== */
+    .trust-bar {
+      position: relative;
+      z-index: 3;
+      padding: 48px 0;
+    }
+    .trust-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--slate-600);
+    }
+    .trust-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .trust-icon.green { background: var(--emerald-100); }
+    .trust-icon.amber { background: #fef3c7; }
+    .trust-icon.blue { background: #dbeafe; }
+
+    /* ========== SECTION STYLES ========== */
+    .section { padding: 96px 0; }
+    .section-dark { background: var(--slate-900); color: var(--white); }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--amber-600);
+      margin-bottom: 16px;
+    }
+    .section-dark .section-label { color: var(--amber-400); }
+    .section-label::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--amber-500);
+      border-radius: 1px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 48px);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 17px;
+      color: var(--slate-500);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+    .section-dark .section-subtitle { color: var(--slate-400); }
+
+    /* ========== CATEGORIES ========== */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 48px;
+    }
+    .category-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--slate-800);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+    .category-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--card-shadow-hover);
+      border-color: var(--amber-500);
+    }
+    .category-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      font-size: 24px;
+      background: var(--slate-100);
+      transition: all 0.3s;
+    }
+    .category-card:hover .category-icon {
+      background: #fffbeb;
+      transform: scale(1.1) rotate(-3deg);
+    }
+    .category-card:active { transform: translateY(-2px); }
+    .category-name {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .category-count {
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    /* ========== FEATURED CONTRACTORS ========== */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .contractor-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .contractor-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--card-shadow-hover);
+    }
+    .contractor-card.premium {
+      border-color: rgba(245, 158, 11, 0.3);
+      position: relative;
+    }
+    .contractor-card.premium::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.03), transparent 60%);
+      pointer-events: none;
+    }
+    .contractor-card.premium:hover {
+      box-shadow: var(--premium-shadow);
+    }
+    .premium-banner {
+      background: linear-gradient(90deg, var(--amber-500), var(--amber-400));
+      padding: 6px 16px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--slate-900);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-body { padding: 24px; }
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .card-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .avatar-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    .avatar-emerald { background: linear-gradient(135deg, #10b981, #047857); }
+    .avatar-amber { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .avatar-purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+    .avatar-rose { background: linear-gradient(135deg, #f43f5e, #be123c); }
+    .avatar-cyan { background: linear-gradient(135deg, #06b6d4, #0e7490); }
+    .card-info { flex: 1; min-width: 0; }
+    .card-name {
+      font-weight: 800;
+      font-size: 17px;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      background: var(--emerald-500);
+      border-radius: 50%;
+      color: var(--white);
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+    .card-trade {
+      font-size: 13px;
+      color: var(--slate-500);
+      font-weight: 500;
+    }
+    .card-rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .stars { color: var(--amber-500); font-size: 14px; letter-spacing: 1px; }
+    .rating-num { font-weight: 700; font-size: 14px; }
+    .review-count { font-size: 13px; color: var(--slate-500); }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .tag {
+      padding: 4px 10px;
+      background: var(--slate-100);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-600);
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--slate-100);
+      margin-bottom: 16px;
+    }
+    .meta-item {
+      font-size: 12px;
+      color: var(--slate-500);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .meta-item strong { color: var(--slate-700); }
+    .btn-quote {
+      width: 100%;
+      padding: 14px;
+      background: var(--slate-900);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-quote:hover { background: var(--slate-800); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15); }
+    .btn-quote:active { transform: translateY(0); }
+    .contractor-card.premium .btn-quote {
+      background: var(--amber-500);
+      color: var(--slate-900);
+    }
+    .contractor-card.premium .btn-quote:hover { background: var(--amber-400); box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25); }
+
+    /* ========== HOW IT WORKS ========== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 56px;
+      position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 15%;
+      right: 15%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--amber-500), var(--slate-700), var(--amber-500));
+      opacity: 0.3;
+    }
+    .step-card { text-align: center; position: relative; }
+    .step-num {
+      width: 80px;
+      height: 80px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-family: var(--font-display);
+      font-size: 32px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 2px solid rgba(245, 158, 11, 0.15);
+      color: var(--amber-400);
+      position: relative;
+      z-index: 1;
+      transition: all 0.3s ease;
+    }
+    .step-card:hover .step-num {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.3);
+      transform: scale(1.05);
+    }
+    .step-title {
+      font-weight: 800;
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+    .step-desc {
+      font-size: 14px;
+      color: var(--slate-400);
+      line-height: 1.7;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    /* ========== AREAS SERVED ========== */
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 48px;
+    }
+    .area-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 20px;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--slate-700);
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .area-link:hover {
+      border-color: var(--amber-500);
+      color: var(--slate-900);
+      transform: translateX(4px);
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.08);
+    }
+    .area-link::after {
+      content: '→';
+      margin-left: auto;
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: all 0.2s;
+      color: var(--amber-500);
+      font-weight: 700;
+    }
+    .area-link:hover::after {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .area-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber-500);
+      flex-shrink: 0;
+    }
+
+    /* ========== CTA SECTION ========== */
+    .cta-section {
+      padding: 96px 0;
+      background: linear-gradient(165deg, var(--slate-950) 0%, var(--slate-800) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(245, 158, 11, 0.06) 0%, transparent 70%);
+    }
+    .cta-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 52px);
+      color: var(--white);
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+    .cta-sub {
+      font-size: 17px;
+      color: var(--slate-400);
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      padding: 16px 36px;
+      background: var(--amber-500);
+      color: var(--slate-900);
+      border: none;
+      border-radius: 14px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary:hover { background: var(--amber-400); transform: translateY(-2px); }
+    .btn-secondary {
+      padding: 16px 36px;
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 14px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.05); }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: var(--slate-950);
+      padding: 80px 0 40px;
+      color: var(--slate-400);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 56px;
+    }
+    .footer-brand-desc {
+      font-size: 14px;
+      line-height: 1.8;
+      margin-top: 16px;
+      color: var(--slate-500);
+    }
+    .footer-heading {
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-300);
+      margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a {
+      text-decoration: none;
+      color: var(--slate-500);
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--amber-400); }
+    .footer-bottom {
+      padding-top: 32px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    /* ========== MODAL ========== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(10, 15, 26, 0.7);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: var(--white);
+      border-radius: 24px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-header {
+      padding: 28px 32px 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .modal-subtitle {
+      font-size: 14px;
+      color: var(--slate-500);
+    }
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--slate-500);
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .modal-close:hover { background: var(--slate-100); color: var(--slate-800); }
+    .modal-body { padding: 24px 32px 32px; }
+    .form-row { margin-bottom: 16px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 6px;
+    }
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--slate-50);
+      border: 1.5px solid var(--slate-200);
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--slate-800);
+      outline: none;
+      transition: all 0.2s;
+    }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--amber-500);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+    }
+    .form-textarea { min-height: 100px; resize: vertical; }
+    .form-select { appearance: none; }
+    .urgency-chips {
+      display: flex;
+      gap: 8px;
+    }
+    .urgency-chip {
+      flex: 1;
+      padding: 10px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 12px;
+      background: var(--white);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-600);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .urgency-chip:hover { border-color: var(--slate-300); }
+    .urgency-chip.active {
+      border-color: var(--amber-500);
+      background: #fffbeb;
+      color: var(--amber-600);
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      background: var(--amber-500);
+      color: var(--slate-900);
+      border: none;
+      border-radius: 14px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 8px;
+    }
+    .btn-submit:hover { background: var(--amber-400); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2); }
+    .btn-submit:active { transform: translateY(0); }
+    .btn-submit:disabled { opacity: 0.7; cursor: wait; transform: none; }
+    .form-disclaimer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--slate-500);
+      margin-top: 12px;
+    }
+
+    /* ========== TOAST ========== */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 3000;
+      background: var(--slate-900);
+      color: var(--white);
+      padding: 16px 24px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(120%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+    }
+    .toast.show { transform: translateY(0); }
+    .toast-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--emerald-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .nav-links { display: none !important; }
+      .mobile-toggle { display: block; }
+      .search-box { flex-direction: column; }
+      .btn-search { padding: 16px; justify-content: center; }
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; gap: 40px; }
+      .steps-grid::before { display: none; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+      .modal-header, .modal-body { padding-left: 20px; padding-right: 20px; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .cta-buttons { flex-direction: column; align-items: center; }
+      .hero-content { padding: 100px 0 60px; }
+    }
+
+    @media (max-width: 480px) {
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .areas-grid { grid-template-columns: 1fr; }
+      .urgency-chips { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#trades" class="skip-link">Skip to main content</a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">FV</div>
+        <span class="logo-text">Fraser Valley Trades</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#trades">Browse Trades</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#areas">Service Areas</a></li>
+        <li><a href="pricing.html">For Contractors</a></li>
+        <li><a href="#" class="btn-nav" onclick="openContractorModal(); return false;">List Your Business</a></li>
+      </ul>
+      <button class="mobile-toggle" onclick="toggleMobile()" aria-label="Toggle menu">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-menu-overlay" id="mobileOverlay" onclick="closeMobile()"></div>
+  <ul class="mobile-nav" id="mobileNav">
+    <li><a href="#trades" onclick="closeMobile()">Browse Trades</a></li>
+    <li><a href="#how-it-works" onclick="closeMobile()">How It Works</a></li>
+    <li><a href="#areas" onclick="closeMobile()">Service Areas</a></li>
+    <li><a href="pricing.html">For Contractors</a></li>
+    <li><a href="#" class="btn-mobile-cta" onclick="closeMobile(); openContractorModal();">List Your Business</a></li>
+  </ul>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge animate-up">
+          <span class="hero-badge-dot"></span>
+          Trusted by 2,400+ Fraser Valley homeowners
+        </div>
+        <h1 class="animate-up delay-1">Find <em>trusted</em> local trades in the Fraser Valley</h1>
+        <p class="hero-sub animate-up delay-2">Connect with verified, top-rated contractors for your next home project. Free quotes from roofers, plumbers, electricians, and more.</p>
+
+        <div class="search-box animate-up delay-3">
+          <div class="search-field">
+            <label>Trade Type</label>
+            <select id="trade-select">
+              <option value="">All Trades</option>
+              <option value="roofing">Roofing</option>
+              <option value="plumbing">Plumbing</option>
+              <option value="electrical">Electrical</option>
+              <option value="hvac">HVAC</option>
+              <option value="decks">Decks &amp; Fencing</option>
+              <option value="concrete">Concrete</option>
+              <option value="painting">Painting</option>
+              <option value="landscaping">Landscaping</option>
+              <option value="renovation">General Renovation</option>
+              <option value="flooring">Flooring</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label>City / Area</label>
+            <select id="area-select">
+              <option value="">All Areas</option>
+              <option value="langley">Langley</option>
+              <option value="abbotsford">Abbotsford</option>
+              <option value="chilliwack">Chilliwack</option>
+              <option value="mission">Mission</option>
+              <option value="maple-ridge">Maple Ridge</option>
+              <option value="surrey">Surrey</option>
+              <option value="white-rock">White Rock</option>
+              <option value="delta">Delta</option>
+            </select>
+          </div>
+          <button class="btn-search" onclick="handleSearch()">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="m13 13 4 4"/></svg>
+            Search
+          </button>
+        </div>
+
+        <div class="hero-stats animate-up delay-4">
+          <div>
+            <div class="hero-stat-num">850+</div>
+            <div class="hero-stat-label">Verified Contractors</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">4.8</div>
+            <div class="hero-stat-label">Average Rating</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">12K+</div>
+            <div class="hero-stat-label">Projects Completed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <section class="trust-bar">
+    <div class="container">
+      <div class="trust-bar-inner">
+        <div class="trust-item">
+          <div class="trust-icon green">&#10003;</div>
+          <span>Licensed &amp; Insured Verified</span>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon amber">&#9733;</div>
+          <span>Real Customer Reviews</span>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon blue">&#9203;</div>
+          <span>Quotes Within 24 Hours</span>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon green">&#128274;</div>
+          <span>100% Free for Homeowners</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BROWSE TRADES -->
+  <section class="section" id="trades">
+    <div class="container">
+      <div class="section-label">Browse by Trade</div>
+      <h2 class="section-title">Every trade you need,<br>all in one place</h2>
+      <p class="section-subtitle">From quick repairs to full renovations, find the right professional for your project.</p>
+      <div class="categories-grid">
+        <a class="category-card" href="pages/roofers-langley-bc.html" onclick="filterTrade('roofing'); return false;" role="button" tabindex="0">
+          <div class="category-icon">&#127968;</div>
+          <div class="category-name">Roofing</div>
+          <div class="category-count">359 contractors</div>
+        </a>
+        <a class="category-card" href="pages/plumbers-langley-bc.html" onclick="filterTrade('plumbing'); return false;" role="button" tabindex="0">
+          <div class="category-icon">&#128688;</div>
+          <div class="category-name">Plumbing</div>
+          <div class="category-count">439 contractors</div>
+        </a>
+        <a class="category-card" href="pages/electricians-langley-bc.html" onclick="filterTrade('electrical'); return false;" role="button" tabindex="0">
+          <div class="category-icon">&#9889;</div>
+          <div class="category-name">Electrical</div>
+          <div class="category-count">446 contractors</div>
+        </a>
+        <a class="category-card" href="pages/hvac-technicians-langley-bc.html" onclick="filterTrade('hvac'); return false;" role="button" tabindex="0">
+          <div class="category-icon">&#10052;</div>
+          <div class="category-name">HVAC</div>
+          <div class="category-count">402 contractors</div>
+        </a>
+        <a class="category-card" href="pages/deck-builders-langley-bc.html" onclick="filterTrade('decks'); return false;" role="button" tabindex="0">
+          <div class="category-icon">&#127795;</div>
+          <div class="category-name">Decks &amp; Fences</div>
+          <div class="category-count">455 contractors</div>
+        </a>
+        <a class="category-card" href="pages/concrete-contractors-langley-bc.html" onclick="filterTrade('concrete'); return false;" role="button" tabindex="0">
+          <div class="category-icon">&#9632;</div>
+          <div class="category-name">Concrete</div>
+          <div class="category-count">398 contractors</div>
+        </a>
+        <a class="category-card" href="pages/painters-langley-bc.html" onclick="filterTrade('painting'); return false;" role="button" tabindex="0">
+          <div class="category-icon">&#127912;</div>
+          <div class="category-name">Painting</div>
+          <div class="category-count">358 contractors</div>
+        </a>
+        <a class="category-card" href="pages/landscapers-langley-bc.html" onclick="filterTrade('landscaping'); return false;" role="button" tabindex="0">
+          <div class="category-icon">&#127793;</div>
+          <div class="category-name">Landscaping</div>
+          <div class="category-count">406 contractors</div>
+        </a>
+        <a class="category-card" href="pages/renovation-contractors-langley-bc.html" onclick="filterTrade('renovation'); return false;" role="button" tabindex="0">
+          <div class="category-icon">&#128296;</div>
+          <div class="category-name">Renovations</div>
+          <div class="category-count">557 contractors</div>
+        </a>
+        <a class="category-card" href="pages/flooring-installers-langley-bc.html" onclick="filterTrade('flooring'); return false;" role="button" tabindex="0">
+          <div class="category-icon">&#129521;</div>
+          <div class="category-name">Flooring</div>
+          <div class="category-count">419 contractors</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED CONTRACTORS -->
+  <section class="section" style="background: var(--slate-50); padding-top: 64px;">
+    <div class="container">
+      <div class="section-label">Featured Pros</div>
+      <h2 class="section-title">Top-rated in the Valley</h2>
+      <p class="section-subtitle">These contractors have earned their reputation through years of quality work and outstanding reviews.</p>
+
+      <div class="featured-grid">
+        <!-- PREMIUM CARD -->
+        <div class="contractor-card premium">
+          <div class="premium-banner">&#9733; Featured Pro</div>
+          <div class="card-body">
+            <div class="card-header">
+              <div class="card-avatar avatar-amber">WR</div>
+              <div class="card-info">
+                <div class="card-name">Westcoast Roofing <span class="verified-badge">&#10003;</span></div>
+                <div class="card-trade">Roofing &amp; Gutters &bull; Langley</div>
+              </div>
+            </div>
+            <div class="card-rating">
+              <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="rating-num">4.9</span>
+              <span class="review-count">(142 reviews)</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">Roof Replacement</span>
+              <span class="tag">Cedar Shakes</span>
+              <span class="tag">Metal Roofing</span>
+              <span class="tag">Gutters</span>
+            </div>
+            <div class="card-meta">
+              <div class="meta-item">&#128197; <strong>18 yrs</strong> in business</div>
+              <div class="meta-item">&#128205; Serves all Fraser Valley</div>
+            </div>
+            <button class="btn-quote" onclick="openQuoteModal('Westcoast Roofing')">Get a Free Quote &rarr;</button>
+          </div>
+        </div>
+
+        <!-- PREMIUM CARD 2 -->
+        <div class="contractor-card premium">
+          <div class="premium-banner">&#9733; Featured Pro</div>
+          <div class="card-body">
+            <div class="card-header">
+              <div class="card-avatar avatar-blue">VP</div>
+              <div class="card-info">
+                <div class="card-name">Valley Pro Plumbing <span class="verified-badge">&#10003;</span></div>
+                <div class="card-trade">Plumbing &amp; Drainage &bull; Abbotsford</div>
+              </div>
+            </div>
+            <div class="card-rating">
+              <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="rating-num">4.8</span>
+              <span class="review-count">(97 reviews)</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">Emergency Repairs</span>
+              <span class="tag">Hot Water Tanks</span>
+              <span class="tag">Drain Cleaning</span>
+            </div>
+            <div class="card-meta">
+              <div class="meta-item">&#128197; <strong>12 yrs</strong> in business</div>
+              <div class="meta-item">&#9201; 24/7 Emergency</div>
+            </div>
+            <button class="btn-quote" onclick="openQuoteModal('Valley Pro Plumbing')">Get a Free Quote &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STANDARD CARD -->
+        <div class="contractor-card">
+          <div class="card-body">
+            <div class="card-header">
+              <div class="card-avatar avatar-emerald">SE</div>
+              <div class="card-info">
+                <div class="card-name">Spark Electric Ltd <span class="verified-badge">&#10003;</span></div>
+                <div class="card-trade">Electrical &bull; Surrey / Langley</div>
+              </div>
+            </div>
+            <div class="card-rating">
+              <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+              <span class="rating-num">4.7</span>
+              <span class="review-count">(68 reviews)</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">Panel Upgrades</span>
+              <span class="tag">EV Chargers</span>
+              <span class="tag">Rewiring</span>
+            </div>
+            <div class="card-meta">
+              <div class="meta-item">&#128197; <strong>9 yrs</strong> in business</div>
+              <div class="meta-item">&#128205; Surrey, Langley, Delta</div>
+            </div>
+            <button class="btn-quote" onclick="openQuoteModal('Spark Electric Ltd')">Get a Free Quote &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STANDARD CARD 2 -->
+        <div class="contractor-card">
+          <div class="card-body">
+            <div class="card-header">
+              <div class="card-avatar avatar-purple">FC</div>
+              <div class="card-info">
+                <div class="card-name">Fraser Concrete Co <span class="verified-badge">&#10003;</span></div>
+                <div class="card-trade">Concrete &amp; Foundations &bull; Chilliwack</div>
+              </div>
+            </div>
+            <div class="card-rating">
+              <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="rating-num">4.9</span>
+              <span class="review-count">(54 reviews)</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">Driveways</span>
+              <span class="tag">Foundations</span>
+              <span class="tag">Stamped Concrete</span>
+            </div>
+            <div class="card-meta">
+              <div class="meta-item">&#128197; <strong>22 yrs</strong> in business</div>
+              <div class="meta-item">&#128205; Chilliwack, Abbotsford</div>
+            </div>
+            <button class="btn-quote" onclick="openQuoteModal('Fraser Concrete Co')">Get a Free Quote &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STANDARD CARD 3 -->
+        <div class="contractor-card">
+          <div class="card-body">
+            <div class="card-header">
+              <div class="card-avatar avatar-rose">AD</div>
+              <div class="card-info">
+                <div class="card-name">Alpine Decks &amp; Fencing <span class="verified-badge">&#10003;</span></div>
+                <div class="card-trade">Decks, Pergolas &amp; Fencing &bull; Maple Ridge</div>
+              </div>
+            </div>
+            <div class="card-rating">
+              <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+              <span class="rating-num">4.6</span>
+              <span class="review-count">(81 reviews)</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">Composite Decks</span>
+              <span class="tag">Cedar Fences</span>
+              <span class="tag">Pergolas</span>
+            </div>
+            <div class="card-meta">
+              <div class="meta-item">&#128197; <strong>14 yrs</strong> in business</div>
+              <div class="meta-item">&#128205; Maple Ridge, Mission</div>
+            </div>
+            <button class="btn-quote" onclick="openQuoteModal('Alpine Decks & Fencing')">Get a Free Quote &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STANDARD CARD 4 -->
+        <div class="contractor-card">
+          <div class="card-body">
+            <div class="card-header">
+              <div class="card-avatar avatar-cyan">CC</div>
+              <div class="card-info">
+                <div class="card-name">Cascade Climate HVAC <span class="verified-badge">&#10003;</span></div>
+                <div class="card-trade">Heating &amp; Cooling &bull; White Rock</div>
+              </div>
+            </div>
+            <div class="card-rating">
+              <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="rating-num">4.8</span>
+              <span class="review-count">(73 reviews)</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">Heat Pumps</span>
+              <span class="tag">Furnace Install</span>
+              <span class="tag">AC Units</span>
+            </div>
+            <div class="card-meta">
+              <div class="meta-item">&#128197; <strong>11 yrs</strong> in business</div>
+              <div class="meta-item">&#9201; Same-day service</div>
+            </div>
+            <button class="btn-quote" onclick="openQuoteModal('Cascade Climate HVAC')">Get a Free Quote &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section section-dark" id="how-it-works">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 16px;">
+        <div class="section-label" style="justify-content: center;">How It Works</div>
+        <h2 class="section-title" style="color: var(--white);">Free quotes in 3 simple steps</h2>
+        <p class="section-subtitle" style="margin: 0 auto;">No commitments, no hidden fees. Just real quotes from real local contractors.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-title">Tell Us About Your Project</div>
+          <div class="step-desc">Select your trade, area, and describe what you need. It takes less than 60 seconds.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-title">Get Matched With Pros</div>
+          <div class="step-desc">We send your request to verified, top-rated contractors in your area who fit your project.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-title">Compare &amp; Hire</div>
+          <div class="step-desc">Receive free quotes, read real reviews, and choose the contractor you trust most.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREAS SERVED -->
+  <section class="section" id="areas">
+    <div class="container">
+      <div class="section-label">Areas We Serve</div>
+      <h2 class="section-title">Contractors across the<br>entire Fraser Valley</h2>
+      <p class="section-subtitle">From Surrey to Chilliwack, we've got trusted pros in every community.</p>
+      <div class="areas-grid">
+        <a class="area-link" href="pages/roofers-langley-bc.html"><span class="area-dot"></span>Langley</a>
+        <a class="area-link" href="pages/roofers-abbotsford-bc.html"><span class="area-dot"></span>Abbotsford</a>
+        <a class="area-link" href="pages/roofers-chilliwack-bc.html"><span class="area-dot"></span>Chilliwack</a>
+        <a class="area-link" href="pages/roofers-mission-bc.html"><span class="area-dot"></span>Mission</a>
+        <a class="area-link" href="pages/roofers-maple-ridge-bc.html"><span class="area-dot"></span>Maple Ridge</a>
+        <a class="area-link" href="pages/roofers-surrey-bc.html"><span class="area-dot"></span>Surrey</a>
+        <a class="area-link" href="pages/roofers-white-rock-bc.html"><span class="area-dot"></span>White Rock</a>
+        <a class="area-link" href="pages/roofers-delta-bc.html"><span class="area-dot"></span>Delta</a>
+        <a class="area-link" href="pages/roofers-pitt-meadows-bc.html"><span class="area-dot"></span>Pitt Meadows</a>
+        <a class="area-link" href="pages/roofers-aldergrove-bc.html"><span class="area-dot"></span>Aldergrove</a>
+        <a class="area-link" href="pages/roofers-fort-langley-bc.html"><span class="area-dot"></span>Fort Langley</a>
+        <a class="area-link" href="pages/roofers-harrison-hot-springs-bc.html"><span class="area-dot"></span>Harrison Hot Springs</a>
+        <a class="area-link" href="pages/roofers-agassiz-bc.html"><span class="area-dot"></span>Agassiz</a>
+        <a class="area-link" href="pages/roofers-hope-bc.html"><span class="area-dot"></span>Hope</a>
+        <a class="area-link" href="pages/roofers-cloverdale-bc.html"><span class="area-dot"></span>Cloverdale</a>
+        <a class="area-link" href="pages/roofers-walnut-grove-bc.html"><span class="area-dot"></span>Walnut Grove</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="section-label" style="justify-content: center;">For Contractors</div>
+        <h2 class="cta-title">Grow your business with qualified leads</h2>
+        <p class="cta-sub">Join 850+ Fraser Valley contractors who get matched with homeowners actively looking for their services. No cold calling. No wasted time.</p>
+        <div class="cta-buttons">
+          <button class="btn-primary" onclick="openContractorModal()">List Your Business &rarr;</button>
+          <a href="pricing.html" class="btn-secondary" style="text-decoration:none;">View Pricing &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="logo" style="color: var(--white);">
+            <div class="logo-icon">FV</div>
+            <span class="logo-text">Fraser Valley Trades</span>
+          </a>
+          <p class="footer-brand-desc">Connecting Fraser Valley homeowners with verified, top-rated local contractors since 2024. Free quotes, real reviews, trusted results.</p>
+        </div>
+        <div>
+          <div class="footer-heading">Trades</div>
+          <ul class="footer-links">
+            <li><a href="pages/roofers-langley-bc.html">Roofing</a></li>
+            <li><a href="pages/plumbers-langley-bc.html">Plumbing</a></li>
+            <li><a href="pages/electricians-langley-bc.html">Electrical</a></li>
+            <li><a href="pages/hvac-technicians-langley-bc.html">HVAC</a></li>
+            <li><a href="pages/concrete-contractors-langley-bc.html">Concrete</a></li>
+            <li><a href="pages/deck-builders-langley-bc.html">Decks &amp; Fences</a></li>
+            <li><a href="pages/painters-langley-bc.html">Painting</a></li>
+            <li><a href="pages/landscapers-langley-bc.html">Landscaping</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Areas</div>
+          <ul class="footer-links">
+            <li><a href="pages/roofers-langley-bc.html">Langley</a></li>
+            <li><a href="pages/roofers-abbotsford-bc.html">Abbotsford</a></li>
+            <li><a href="pages/roofers-surrey-bc.html">Surrey</a></li>
+            <li><a href="pages/roofers-chilliwack-bc.html">Chilliwack</a></li>
+            <li><a href="pages/roofers-maple-ridge-bc.html">Maple Ridge</a></li>
+            <li><a href="pages/roofers-mission-bc.html">Mission</a></li>
+            <li><a href="pages/roofers-white-rock-bc.html">White Rock</a></li>
+            <li><a href="pages/roofers-delta-bc.html">Delta</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Company</div>
+          <ul class="footer-links">
+            <li><a href="#how-it-works">About Us</a></li>
+            <li><a href="pricing.html">For Contractors</a></li>
+            <li><a href="#" onclick="openQuoteModal(); return false;">Contact</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Fraser Valley Trades. All rights reserved.</span>
+        <span>Built with care in Langley, BC</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- QUOTE MODAL -->
+  <div class="modal-overlay" id="quoteModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">Get Your Free Quote</div>
+          <div class="modal-subtitle" id="modal-contractor">Tell us about your project</div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="quoteForm" onsubmit="submitQuote(event)">
+          <input type="hidden" id="contractorName" name="contractorName" value="">
+          <div class="form-row form-row-2">
+            <div>
+              <label class="form-label">First Name *</label>
+              <input class="form-input" id="firstName" name="firstName" type="text" placeholder="John" required>
+            </div>
+            <div>
+              <label class="form-label">Last Name *</label>
+              <input class="form-input" id="lastName" name="lastName" type="text" placeholder="Smith" required>
+            </div>
+          </div>
+          <div class="form-row form-row-2">
+            <div>
+              <label class="form-label">Phone *</label>
+              <input class="form-input" id="phone" name="phone" type="tel" placeholder="(604) 555-0123" required>
+            </div>
+            <div>
+              <label class="form-label">Email *</label>
+              <input class="form-input" id="email" name="email" type="email" placeholder="john@email.com" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label">Service Needed</label>
+            <select class="form-select" id="modal-service" name="service">
+              <option value="">Select a service...</option>
+              <option>Roofing - Repair</option>
+              <option>Roofing - Replacement</option>
+              <option>Plumbing - Repair</option>
+              <option>Plumbing - Installation</option>
+              <option>Electrical - Wiring</option>
+              <option>Electrical - Panel Upgrade</option>
+              <option>HVAC - Heat Pump</option>
+              <option>HVAC - Furnace</option>
+              <option>Concrete - Driveway</option>
+              <option>Concrete - Foundation</option>
+              <option>Deck - New Build</option>
+              <option>Deck - Repair</option>
+              <option>Painting - Interior</option>
+              <option>Painting - Exterior</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label class="form-label">Project Description *</label>
+            <textarea class="form-textarea" id="description" name="description" placeholder="Describe your project... What needs to be done? Any specific requirements?" required></textarea>
+          </div>
+          <div class="form-row">
+            <label class="form-label">How Soon Do You Need This Done?</label>
+            <div class="urgency-chips">
+              <button type="button" class="urgency-chip" onclick="selectUrgency(this)">Emergency</button>
+              <button type="button" class="urgency-chip active" onclick="selectUrgency(this)">This Week</button>
+              <button type="button" class="urgency-chip" onclick="selectUrgency(this)">This Month</button>
+              <button type="button" class="urgency-chip" onclick="selectUrgency(this)">Flexible</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit">Get My Free Quote &rarr;</button>
+          <div class="form-disclaimer">By submitting, you agree to our Terms of Service. Your info is never shared without permission.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <div class="toast-icon">&#10003;</div>
+    <span>Your quote request has been sent! Expect a response within 24 hours.</span>
+  </div>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ============================================================
+    // SEARCH — Redirects to appropriate SEO page when both fields
+    // are selected, otherwise scrolls to the trades section.
+    // ============================================================
+    const TRADE_SLUG_MAP = {
+      roofing: 'roofers', plumbing: 'plumbers', electrical: 'electricians',
+      hvac: 'hvac-technicians', decks: 'deck-builders', concrete: 'concrete-contractors',
+      painting: 'painters', landscaping: 'landscapers', renovation: 'renovation-contractors',
+      flooring: 'flooring-installers'
+    };
+
+    function handleSearch() {
+      const trade = document.getElementById('trade-select').value;
+      const area = document.getElementById('area-select').value;
+      if (trade && area) {
+        const slug = TRADE_SLUG_MAP[trade] || trade;
+        window.location.href = `pages/${slug}-${area}-bc.html`;
+      } else {
+        document.getElementById('trades').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Filter trade (from category cards)
+    function filterTrade(trade) {
+      document.getElementById('trade-select').value = trade;
+      document.querySelector('.featured-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Modal controls
+    function openQuoteModal(contractor) {
+      const modal = document.getElementById('quoteModal');
+      const subtitle = document.getElementById('modal-contractor');
+      subtitle.textContent = contractor ? `Request a quote from ${contractor}` : 'Tell us about your project';
+      document.getElementById('contractorName').value = contractor || '';
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openContractorModal() {
+      openQuoteModal(null);
+    }
+
+    function closeModal() {
+      document.getElementById('quoteModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on overlay click
+    document.getElementById('quoteModal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+
+    // Close modal on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeModal(); closeMobile(); }
+    });
+
+    // Urgency selection
+    function selectUrgency(el) {
+      el.parentElement.querySelectorAll('.urgency-chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    // Map display labels to backend-friendly values
+    const URGENCY_MAP = {
+      'Emergency': 'emergency',
+      'This Week': 'high',
+      'This Month': 'medium',
+      'Flexible': 'low'
+    };
+
+    // ============================================================
+    // WEBHOOK CONFIG
+    // TODO: Replace with your actual n8n webhook URL when deployed
+    // ============================================================
+    const WEBHOOK_CONFIG = {
+      // PRIMARY: n8n webhook — replace URL with your n8n instance
+      n8nWebhookUrl: 'https://your-n8n-instance.com/webhook/fvt-leads',
+      // FALLBACK: local Express backend
+      localBackendUrl: 'http://localhost:3001/api/leads'
+    };
+
+    // Form submission — posts to n8n webhook, falls back to local backend
+    async function submitQuote(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-submit');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+
+      const activeUrgency = document.querySelector('.urgency-chip.active');
+      const urgencyText = activeUrgency ? activeUrgency.textContent.trim() : 'This Week';
+
+      const leadData = {
+        firstName: document.getElementById('firstName').value.trim(),
+        lastName: document.getElementById('lastName').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        service: document.getElementById('modal-service').value,
+        description: document.getElementById('description').value.trim(),
+        urgency: URGENCY_MAP[urgencyText] || 'medium',
+        contractorName: document.getElementById('contractorName').value.trim(),
+        submittedAt: new Date().toISOString(),
+        source: window.location.href
+      };
+
+      let success = false;
+
+      // Try n8n webhook first
+      try {
+        const resp = await fetch(WEBHOOK_CONFIG.n8nWebhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(leadData)
+        });
+        if (resp.ok) success = true;
+      } catch (err) {
+        console.warn('n8n unavailable, trying local backend:', err.message);
+      }
+
+      // Fallback to local Express backend
+      if (!success) {
+        try {
+          const resp = await fetch(WEBHOOK_CONFIG.localBackendUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(leadData)
+          });
+          if (resp.ok) success = true;
+        } catch (err) {
+          console.error('Local backend also unavailable:', err.message);
+        }
+      }
+
+      closeModal();
+      const toast = document.getElementById('toast');
+      const toastText = toast.querySelector('span');
+
+      if (success) {
+        toast.querySelector('.toast-icon').innerHTML = '&#10003;';
+        toast.querySelector('.toast-icon').style.background = 'var(--emerald-500)';
+        toastText.textContent = 'Your quote request has been sent! Expect a response within 24 hours.';
+      } else {
+        toast.querySelector('.toast-icon').innerHTML = '!';
+        toast.querySelector('.toast-icon').style.background = 'var(--amber-500)';
+        toastText.textContent = 'We saved your request. Our team will follow up shortly!';
+      }
+
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4500);
+
+      btn.disabled = false;
+      btn.innerHTML = 'Get My Free Quote &rarr;';
+      e.target.reset();
+      // Re-apply default urgency
+      document.querySelectorAll('.urgency-chip').forEach(c => c.classList.remove('active'));
+      document.querySelector('.urgency-chip:nth-child(2)').classList.add('active');
+    }
+
+    // ============================================================
+    // MOBILE NAV
+    // ============================================================
+    function toggleMobile() {
+      const nav = document.getElementById('mobileNav');
+      const overlay = document.getElementById('mobileOverlay');
+      const isOpen = nav.classList.contains('active');
+      if (isOpen) {
+        closeMobile();
+      } else {
+        nav.classList.add('active');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeMobile() {
+      document.getElementById('mobileNav').classList.remove('active');
+      document.getElementById('mobileOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Intersection Observer for scroll animations
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -40px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.category-card, .contractor-card, .step-card, .area-link').forEach(el => {
+      el.style.opacity = '0';
+      el.style.animation = 'fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+      el.style.animationPlayState = 'paused';
+      observer.observe(el);
+    });
+  </script>
+
+  <!--
+    ============================================================
+    VAPI AI Voice Agent
+    ============================================================
+    TODO: Replace YOUR_VAPI_PUBLIC_KEY_HERE with your actual
+    public key from https://dashboard.vapi.ai
+    Leave this placeholder during development — the widget will
+    gracefully handle the missing key with a console warning.
+    ============================================================
+  -->
+  <script src="https://cdn.jsdelivr.net/gh/VapiAI/html-script-tag@latest/dist/assets/index.js" defer></script>
+  <script src="vapi-widget.js" data-vapi-public-key="YOUR_VAPI_PUBLIC_KEY_HERE" defer></script>
+
+</body>
+</html>

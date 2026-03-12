@@ -1,0 +1,18 @@
+{
+  "name": "fraser-valley-trades-scraper",
+  "version": "1.0.0",
+  "description": "Google Maps scraper for Fraser Valley contractor directory",
+  "scripts": {
+    "scrape": "node scrape-contractors.js",
+    "scrape-free": "node scrape-free.js",
+    "import": "node import-to-site.js"
+  },
+  "dependencies": {
+    "@googlemaps/google-maps-services-js": "^3.4.0",
+    "dotenv": "^16.4.7",
+    "playwright": "^1.50.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - Fraser Valley Trades | Grow Your Contracting Business</title>
+    <meta name="description" content="Join 850+ contractors getting qualified leads from homeowners in the Fraser Valley. Plans starting at $99/month.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23f59e0b'/><text x='50' y='68' font-size='50' font-weight='800' text-anchor='middle' fill='%230f172a'>FV</text></svg>">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stripe.js SDK -->
+    <script src="https://js.stripe.com/v3/"></script>
+
+    <style>
+        /* ============================================
+           CSS VARIABLES - Matches main site exactly
+           ============================================ */
+        :root {
+            --color-slate-50: #f8fafc;
+            --color-slate-100: #f1f5f9;
+            --color-slate-200: #e2e8f0;
+            --color-slate-300: #cbd5e1;
+            --color-slate-400: #94a3b8;
+            --color-slate-500: #64748b;
+            --color-slate-600: #475569;
+            --color-slate-700: #334155;
+            --color-slate-800: #1e293b;
+            --color-slate-900: #0f172a;
+            --color-slate-950: #020617;
+
+            --color-amber-50: #fffbeb;
+            --color-amber-100: #fef3c7;
+            --color-amber-200: #fde68a;
+            --color-amber-300: #fcd34d;
+            --color-amber-400: #fbbf24;
+            --color-amber-500: #f59e0b;
+            --color-amber-600: #d97706;
+            --color-amber-700: #b45309;
+
+            --font-serif: 'Instrument Serif', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+        }
+
+        /* ============================================
+           RESET & BASE
+           ============================================ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-slate-800);
+            background-color: var(--color-slate-50);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Grain overlay - matches main site */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Focus states for accessibility */
+        *:focus-visible {
+            outline: 2px solid var(--color-amber-500);
+            outline-offset: 2px;
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.15); }
+            50% { box-shadow: 0 0 40px rgba(245, 158, 11, 0.3); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes checkmark-in {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered delays */
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+        .delay-5 { transition-delay: 0.5s; }
+
+        /* ============================================
+           NAVBAR - Matches main site
+           ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(15, 23, 42, 0.98);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--color-amber-400), var(--color-amber-600));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .navbar-logo-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--color-slate-900);
+        }
+
+        .navbar-logo-text {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            color: white;
+            letter-spacing: -0.01em;
+        }
+
+        .navbar-logo-text span {
+            color: var(--color-amber-400);
+        }
+
+        .navbar-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .navbar-links a {
+            color: var(--color-slate-300);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            letter-spacing: 0.01em;
+        }
+
+        .navbar-links a:hover {
+            color: var(--color-amber-400);
+        }
+
+        .navbar-links a.active {
+            color: var(--color-amber-400);
+        }
+
+        .navbar-cta {
+            background: linear-gradient(135deg, var(--color-amber-400), var(--color-amber-500));
+            color: var(--color-slate-900) !important;
+            padding: 0.55rem 1.4rem;
+            border-radius: 8px;
+            font-weight: 700 !important;
+            font-size: 0.85rem !important;
+            letter-spacing: 0.02em;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
+        }
+
+        .navbar-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+            color: var(--color-slate-900) !important;
+        }
+
+        .navbar-mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .navbar-mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--color-slate-300);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            position: relative;
+            padding: 10rem 2rem 6rem;
+            background: var(--color-slate-900);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 50% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 20% 80%, rgba(245, 158, 11, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 50% at 80% 80%, rgba(245, 158, 11, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Decorative grid lines */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            color: var(--color-amber-400);
+            padding: 0.45rem 1.2rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--color-amber-400);
+            border-radius: 50%;
+            animation: pulse-glow 2s ease infinite;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 5.5vw, 4.2rem);
+            color: white;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.6s ease 0.1s both;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--color-amber-400);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--color-slate-400);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+            font-weight: 400;
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            color: var(--color-amber-400);
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .hero-stat-label {
+            font-size: 0.8rem;
+            color: var(--color-slate-500);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           SECTION SHARED STYLES
+           ============================================ */
+        .section {
+            padding: 6rem 2rem;
+        }
+
+        .section-dark {
+            background: var(--color-slate-900);
+            color: white;
+        }
+
+        .section-light {
+            background: var(--color-slate-50);
+        }
+
+        .section-off-white {
+            background: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-amber-500);
+            margin-bottom: 1rem;
+        }
+
+        .section-label-line {
+            width: 24px;
+            height: 2px;
+            background: var(--color-amber-500);
+            border-radius: 2px;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--color-slate-900);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .section-dark .section-title {
+            color: white;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--color-slate-500);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .section-dark .section-subtitle {
+            color: var(--color-slate-400);
+        }
+
+        /* ============================================
+           PRICING CARDS
+           ============================================ */
+        .pricing-section {
+            padding: 6rem 2rem;
+            background: var(--color-slate-50);
+            position: relative;
+        }
+
+        .pricing-toggle-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .pricing-toggle {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+            padding: 0.35rem;
+            border-radius: 12px;
+            border: 1px solid var(--color-slate-200);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .pricing-toggle-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 9px;
+            border: none;
+            background: transparent;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-slate-500);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .pricing-toggle-btn.active {
+            background: var(--color-slate-900);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .pricing-save-badge {
+            background: linear-gradient(135deg, var(--color-amber-400), var(--color-amber-500));
+            color: var(--color-slate-900);
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 0.25rem 0.65rem;
+            border-radius: 100px;
+            letter-spacing: 0.03em;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            border: 1px solid var(--color-slate-200);
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--color-slate-300);
+        }
+
+        /* Popular tier - special treatment */
+        .pricing-card.popular {
+            background: var(--color-slate-900);
+            border: 2px solid transparent;
+            padding: 3rem 2rem 2.5rem;
+            z-index: 2;
+            position: relative;
+            transform: scale(1.04);
+        }
+
+        .pricing-card.popular::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 22px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--color-amber-400), var(--color-amber-600), var(--color-amber-400));
+            background-size: 200% 200%;
+            animation: gradient-shift 4s ease infinite;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: -1;
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.04) translateY(-6px);
+            box-shadow: 0 25px 60px rgba(245, 158, 11, 0.15), var(--shadow-2xl);
+        }
+
+        .pricing-card.popular .pricing-card-name,
+        .pricing-card.popular .pricing-card-price,
+        .pricing-card.popular .pricing-card-period,
+        .pricing-card.popular .pricing-card-desc {
+            color: white;
+        }
+
+        .pricing-card.popular .pricing-card-features li {
+            color: var(--color-slate-300);
+        }
+
+        .pricing-card.popular .pricing-card-features li svg {
+            color: var(--color-amber-400);
+        }
+
+        .pricing-card.popular .pricing-card-divider {
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--color-amber-400), var(--color-amber-500));
+            color: var(--color-slate-900);
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 0.35rem 1.2rem;
+            border-radius: 0 0 10px 10px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .pricing-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .pricing-card:not(.popular) .pricing-card-icon {
+            background: var(--color-amber-50);
+        }
+
+        .pricing-card.popular .pricing-card-icon {
+            background: rgba(245, 158, 11, 0.15);
+        }
+
+        .pricing-card-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--color-amber-500);
+        }
+
+        .pricing-card-name {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-slate-500);
+            margin-bottom: 0.75rem;
+        }
+
+        .pricing-card-price {
+            font-family: var(--font-serif);
+            font-size: 3.2rem;
+            color: var(--color-slate-900);
+            line-height: 1;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.03em;
+        }
+
+        .pricing-card-price sup {
+            font-size: 1.5rem;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            vertical-align: super;
+            margin-right: 2px;
+        }
+
+        .pricing-card-period {
+            font-size: 0.85rem;
+            color: var(--color-slate-500);
+            margin-bottom: 0.75rem;
+        }
+
+        .pricing-card-desc {
+            font-size: 0.9rem;
+            color: var(--color-slate-600);
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-card-divider {
+            border: none;
+            border-top: 1px solid var(--color-slate-100);
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-card-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .pricing-card-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--color-slate-600);
+            line-height: 1.4;
+        }
+
+        .pricing-card-features li svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            color: var(--color-amber-500);
+            margin-top: 1px;
+        }
+
+        .pricing-btn {
+            display: block;
+            width: 100%;
+            padding: 0.85rem 1.5rem;
+            border-radius: 12px;
+            border: none;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            letter-spacing: 0.01em;
+        }
+
+        .pricing-btn-outline {
+            background: transparent;
+            color: var(--color-slate-900);
+            border: 2px solid var(--color-slate-200);
+        }
+
+        .pricing-btn-outline:hover {
+            border-color: var(--color-slate-900);
+            background: var(--color-slate-900);
+            color: white;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pricing-btn-primary {
+            background: linear-gradient(135deg, var(--color-amber-400), var(--color-amber-500));
+            color: var(--color-slate-900);
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .pricing-btn-primary:hover {
+            box-shadow: 0 8px 30px rgba(245, 158, 11, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .pricing-btn-featured {
+            background: white;
+            color: var(--color-slate-900);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .pricing-btn-featured:hover {
+            background: var(--color-amber-400);
+            border-color: var(--color-amber-400);
+            box-shadow: 0 8px 30px rgba(245, 158, 11, 0.3);
+        }
+
+        .pricing-trial-note {
+            text-align: center;
+            margin-top: 0.75rem;
+            font-size: 0.78rem;
+            color: var(--color-slate-400);
+        }
+
+        .pricing-card.popular .pricing-trial-note {
+            color: var(--color-slate-500);
+        }
+
+        /* ============================================
+           COMPARISON TABLE
+           ============================================ */
+        .comparison-section {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .comparison-table-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--color-slate-200);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table thead {
+            background: var(--color-slate-900);
+        }
+
+        .comparison-table thead th {
+            padding: 1.25rem 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .comparison-table thead th:first-child {
+            text-align: left;
+        }
+
+        .comparison-table thead th.popular-header {
+            background: linear-gradient(135deg, var(--color-amber-500), var(--color-amber-600));
+            color: var(--color-slate-900);
+        }
+
+        .comparison-table tbody tr {
+            border-bottom: 1px solid var(--color-slate-100);
+            transition: background 0.2s ease;
+        }
+
+        .comparison-table tbody tr:hover {
+            background: var(--color-amber-50);
+        }
+
+        .comparison-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-table td {
+            padding: 1rem 1.5rem;
+            font-size: 0.9rem;
+            text-align: center;
+            color: var(--color-slate-600);
+        }
+
+        .comparison-table td:first-child {
+            text-align: left;
+            font-weight: 500;
+            color: var(--color-slate-800);
+        }
+
+        .comparison-table td.popular-col {
+            background: rgba(245, 158, 11, 0.03);
+        }
+
+        .comparison-check {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: var(--color-amber-50);
+            border-radius: 50%;
+        }
+
+        .comparison-check svg {
+            width: 14px;
+            height: 14px;
+            color: var(--color-amber-500);
+        }
+
+        .comparison-dash {
+            color: var(--color-slate-300);
+            font-size: 1.2rem;
+        }
+
+        .comparison-text {
+            font-weight: 600;
+            color: var(--color-slate-800);
+        }
+
+        .comparison-section-row td {
+            background: var(--color-slate-50) !important;
+            font-weight: 700 !important;
+            font-size: 0.75rem !important;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-slate-500) !important;
+            padding: 0.75rem 1.5rem !important;
+        }
+
+        /* ============================================
+           FAQ SECTION
+           ============================================ */
+        .faq-section {
+            padding: 6rem 2rem;
+            background: var(--color-slate-50);
+        }
+
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 14px;
+            border: 1px solid var(--color-slate-200);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: var(--color-slate-300);
+            box-shadow: var(--shadow-md);
+        }
+
+        .faq-item.open {
+            border-color: var(--color-amber-300);
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.1);
+        }
+
+        .faq-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-slate-800);
+            transition: color 0.2s ease;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font-family: var(--font-sans);
+        }
+
+        .faq-question:hover {
+            color: var(--color-amber-600);
+        }
+
+        .faq-question-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--color-slate-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.open .faq-question-icon {
+            background: var(--color-amber-500);
+            transform: rotate(45deg);
+        }
+
+        .faq-question-icon svg {
+            width: 14px;
+            height: 14px;
+            color: var(--color-slate-500);
+            transition: color 0.3s ease;
+        }
+
+        .faq-item.open .faq-question-icon svg {
+            color: white;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
+                        padding 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+        }
+
+        .faq-answer-inner {
+            padding: 0 1.5rem 1.5rem;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: var(--color-slate-600);
+        }
+
+        /* ============================================
+           TESTIMONIALS
+           ============================================ */
+        .testimonials-section {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--color-slate-50);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid var(--color-slate-100);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-amber-200);
+        }
+
+        .testimonial-stars {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 1.25rem;
+        }
+
+        .testimonial-stars svg {
+            width: 18px;
+            height: 18px;
+            color: var(--color-amber-400);
+            fill: var(--color-amber-400);
+        }
+
+        .testimonial-quote {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--color-slate-700);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-quote::before {
+            content: '\201C';
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            color: var(--color-amber-300);
+            line-height: 0;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .testimonial-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-amber-400), var(--color-amber-600));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--color-slate-900);
+        }
+
+        .testimonial-author-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .testimonial-author-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--color-slate-800);
+        }
+
+        .testimonial-author-company {
+            font-size: 0.8rem;
+            color: var(--color-slate-500);
+        }
+
+        /* ============================================
+           CTA SECTION
+           ============================================ */
+        .cta-section {
+            padding: 6rem 2rem;
+            background: var(--color-slate-900);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse 80% 80% at 50% 50%, rgba(245, 158, 11, 0.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: white;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+
+        .cta-content h2 em {
+            font-style: italic;
+            color: var(--color-amber-400);
+        }
+
+        .cta-content p {
+            font-size: 1.1rem;
+            color: var(--color-slate-400);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--color-amber-400), var(--color-amber-500));
+            color: var(--color-slate-900);
+            padding: 1rem 2.25rem;
+            border-radius: 12px;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+            letter-spacing: 0.01em;
+        }
+
+        .btn-cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 35px rgba(245, 158, 11, 0.45);
+        }
+
+        .btn-cta-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            color: white;
+            padding: 1rem 2.25rem;
+            border-radius: 12px;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cta-secondary:hover {
+            border-color: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .cta-trust {
+            margin-top: 2.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.82rem;
+            color: var(--color-slate-500);
+        }
+
+        .cta-trust-item svg {
+            width: 16px;
+            height: 16px;
+            color: var(--color-amber-500);
+        }
+
+        /* ============================================
+           FOOTER - Matches main site
+           ============================================ */
+        .footer {
+            background: var(--color-slate-950);
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand-desc {
+            font-size: 0.88rem;
+            color: var(--color-slate-500);
+            line-height: 1.7;
+            margin-top: 1rem;
+            max-width: 280px;
+        }
+
+        .footer-col-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-slate-400);
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .footer-links a {
+            font-size: 0.88rem;
+            color: var(--color-slate-500);
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-amber-400);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom-text {
+            font-size: 0.82rem;
+            color: var(--color-slate-600);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-bottom-links a {
+            font-size: 0.82rem;
+            color: var(--color-slate-600);
+            transition: color 0.2s ease;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--color-slate-400);
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 1024px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+            }
+
+            .pricing-card.popular {
+                transform: none;
+                order: -1;
+            }
+
+            .pricing-card.popular:hover {
+                transform: translateY(-6px);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .comparison-table-wrapper {
+                overflow-x: auto;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-links {
+                display: none;
+            }
+
+            .navbar-mobile-toggle {
+                display: flex;
+            }
+
+            .hero {
+                padding: 8rem 1.5rem 4rem;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+
+            .pricing-section,
+            .faq-section,
+            .comparison-section,
+            .testimonials-section,
+            .cta-section {
+                padding: 4rem 1.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* ============================================
+           LOADING STATES
+           ============================================ */
+        .pricing-btn.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .pricing-btn.loading::after {
+            content: '';
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid transparent;
+            border-top-color: currentColor;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         NAVBAR
+         ============================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="navbar-logo">
+                <div class="navbar-logo-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/></svg>
+                </div>
+                <div class="navbar-logo-text">Fraser Valley <span>Trades</span></div>
+            </a>
+            <ul class="navbar-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#trades">Browse Trades</a></li>
+                <li><a href="index.html#how-it-works">How It Works</a></li>
+                <li><a href="pricing.html" class="active">For Contractors</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#cta" class="navbar-cta">Get Started Free</a></li>
+            </ul>
+            <div class="navbar-mobile-toggle" id="mobileToggle" onclick="toggleMobileMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- ============================================
+         HERO SECTION
+         ============================================ -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                Now accepting new contractors
+            </div>
+            <h1>Grow Your Business With <em>Fraser Valley Trades</em></h1>
+            <p class="hero-subtitle">Join 850+ contractors getting qualified leads from homeowners in the Fraser Valley</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">850+</div>
+                    <div class="hero-stat-label">Active Contractors</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">12K+</div>
+                    <div class="hero-stat-label">Monthly Searches</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">94%</div>
+                    <div class="hero-stat-label">Satisfaction Rate</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">$4.2M</div>
+                    <div class="hero-stat-label">Jobs Connected</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         PRICING CARDS SECTION
+         ============================================ -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">
+                    <span class="section-label-line"></span>
+                    Simple Pricing
+                    <span class="section-label-line"></span>
+                </div>
+                <h2 class="section-title">Choose the plan that fits your business</h2>
+                <p class="section-subtitle">All plans include a free 14-day trial. No credit card required to start.</p>
+            </div>
+
+            <div class="pricing-toggle-wrapper">
+                <div class="pricing-toggle">
+                    <button class="pricing-toggle-btn active" onclick="togglePricing('monthly')">Monthly</button>
+                    <button class="pricing-toggle-btn" onclick="togglePricing('annual')">Annual</button>
+                    <span class="pricing-save-badge">Save 20%</span>
+                </div>
+            </div>
+
+            <div class="pricing-grid">
+
+                <!-- BASIC TIER -->
+                <div class="pricing-card animate-on-scroll delay-1">
+                    <div class="pricing-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <div class="pricing-card-name">Basic</div>
+                    <div class="pricing-card-price"><sup>$</sup><span class="price-value" data-monthly="99" data-annual="79">99</span></div>
+                    <div class="pricing-card-period">per month</div>
+                    <p class="pricing-card-desc">Perfect for getting started and testing the waters with qualified local leads.</p>
+                    <hr class="pricing-card-divider">
+                    <ul class="pricing-card-features">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Standard listing in directory
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Up to 5 lead notifications/month
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Business profile page
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Review collection
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Email support
+                        </li>
+                    </ul>
+                    <button class="pricing-btn pricing-btn-outline" onclick="handleCheckout('basic', event)">
+                        Start Free Trial
+                    </button>
+                    <p class="pricing-trial-note">14-day free trial &middot; Cancel anytime</p>
+                </div>
+
+                <!-- PRO TIER (MOST POPULAR) -->
+                <div class="pricing-card popular animate-on-scroll delay-2">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="pricing-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        </svg>
+                    </div>
+                    <div class="pricing-card-name">Pro</div>
+                    <div class="pricing-card-price"><sup>$</sup><span class="price-value" data-monthly="199" data-annual="159">199</span></div>
+                    <div class="pricing-card-period">per month</div>
+                    <p class="pricing-card-desc">The sweet spot. Unlimited leads plus priority placement to win more jobs.</p>
+                    <hr class="pricing-card-divider">
+                    <ul class="pricing-card-features">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Everything in Basic
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Unlimited lead notifications
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Priority listing placement
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Featured badge on profile
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Phone + email support
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Monthly performance report
+                        </li>
+                    </ul>
+                    <button class="pricing-btn pricing-btn-primary" onclick="handleCheckout('pro', event)">
+                        Start Free Trial
+                    </button>
+                    <p class="pricing-trial-note">14-day free trial &middot; Cancel anytime</p>
+                </div>
+
+                <!-- FEATURED TIER -->
+                <div class="pricing-card animate-on-scroll delay-3">
+                    <div class="pricing-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 9 7 12 7s5-3 7.5-3a2.5 2.5 0 0 1 0 5H18"/>
+                            <path d="M18 9v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9"/>
+                            <path d="M12 7v14"/>
+                        </svg>
+                    </div>
+                    <div class="pricing-card-name">Featured</div>
+                    <div class="pricing-card-price"><sup>$</sup><span class="price-value" data-monthly="299" data-annual="239">299</span></div>
+                    <div class="pricing-card-period">per month</div>
+                    <p class="pricing-card-desc">Maximum visibility. Be the first contractor homeowners see and call.</p>
+                    <hr class="pricing-card-divider">
+                    <ul class="pricing-card-features">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Everything in Pro
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Homepage featured placement
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Gold "Featured Pro" banner
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Dedicated account manager
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Lead routing priority (first to receive)
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Social media promotion
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Custom profile branding
+                        </li>
+                    </ul>
+                    <button class="pricing-btn pricing-btn-outline" onclick="handleCheckout('featured', event)">
+                        Start Free Trial
+                    </button>
+                    <p class="pricing-trial-note">14-day free trial &middot; Cancel anytime</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         COMPARISON TABLE
+         ============================================ -->
+    <section class="comparison-section" id="compare">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-label">
+                    <span class="section-label-line"></span>
+                    Feature Comparison
+                    <span class="section-label-line"></span>
+                </div>
+                <h2 class="section-title">Compare all features</h2>
+                <p class="section-subtitle">See exactly what's included in each plan at a glance.</p>
+            </div>
+
+            <div class="comparison-table-wrapper animate-on-scroll delay-2">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Basic</th>
+                            <th class="popular-header">Pro</th>
+                            <th>Featured</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Listing & Visibility -->
+                        <tr class="comparison-section-row">
+                            <td colspan="4">Listing & Visibility</td>
+                        </tr>
+                        <tr>
+                            <td>Directory listing</td>
+                            <td>Standard</td>
+                            <td class="popular-col"><span class="comparison-text">Priority</span></td>
+                            <td><span class="comparison-text">Top Placement</span></td>
+                        </tr>
+                        <tr>
+                            <td>Homepage featured placement</td>
+                            <td><span class="comparison-dash">&mdash;</span></td>
+                            <td class="popular-col"><span class="comparison-dash">&mdash;</span></td>
+                            <td><span class="comparison-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                        </tr>
+                        <tr>
+                            <td>Featured badge on profile</td>
+                            <td><span class="comparison-dash">&mdash;</span></td>
+                            <td class="popular-col"><span class="comparison-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                            <td><span class="comparison-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                        </tr>
+                        <tr>
+                            <td>Gold "Featured Pro" banner</td>
+                            <td><span class="comparison-dash">&mdash;</span></td>
+                            <td class="popular-col"><span class="comparison-dash">&mdash;</span></td>
+                            <td><span class="comparison-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                        </tr>
+                        <tr>
+                            <td>Custom profile branding</td>
+                            <td><span class="comparison-dash">&mdash;</span></td>
+                            <td class="popular-col"><span class="comparison-dash">&mdash;</span></td>
+                            <td><span class="comparison-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                        </tr>
+
+                        <!-- Leads -->
+                        <tr class="comparison-section-row">
+                            <td colspan="4">Leads & Notifications</td>
+                        </tr>
+                        <tr>
+                            <td>Lead notifications</td>
+                            <td>5 / month</td>
+                            <td class="popular-col"><span class="comparison-text">Unlimited</span></td>
+                            <td><span class="comparison-text">Unlimited</span></td>
+                        </tr>
+                        <tr>
+                            <td>Lead routing priority</td>
+                            <td>Standard</td>
+                            <td class="popular-col">Priority</td>
+                            <td><span class="comparison-text">First to receive</span></td>
+                        </tr>
+
+                        <!-- Profile -->
+                        <tr class="comparison-section-row">
+                            <td colspan="4">Profile & Reviews</td>
+                        </tr>
+                        <tr>
+                            <td>Business profile page</td>
+                            <td><span class="comparison-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                            <td class="popular-col"><span class="comparison-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                            <td><span class="comparison-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                        </tr>
+                        <tr>
+                            <td>Review collection</td>
+                            <td><span class="comparison-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                            <td class="popular-col"><span class="comparison-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                            <td><span class="comparison-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                        </tr>
+                        <tr>
+                            <td>Monthly performance report</td>
+                            <td><span class="comparison-dash">&mdash;</span></td>
+                            <td class="popular-col"><span class="comparison-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                            <td><span class="comparison-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                        </tr>
+
+                        <!-- Support & Extras -->
+                        <tr class="comparison-section-row">
+                            <td colspan="4">Support & Extras</td>
+                        </tr>
+                        <tr>
+                            <td>Support channels</td>
+                            <td>Email</td>
+                            <td class="popular-col"><span class="comparison-text">Phone + Email</span></td>
+                            <td><span class="comparison-text">Dedicated Manager</span></td>
+                        </tr>
+                        <tr>
+                            <td>Social media promotion</td>
+                            <td><span class="comparison-dash">&mdash;</span></td>
+                            <td class="popular-col"><span class="comparison-dash">&mdash;</span></td>
+                            <td><span class="comparison-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                        </tr>
+
+                        <!-- Pricing -->
+                        <tr class="comparison-section-row">
+                            <td colspan="4">Pricing</td>
+                        </tr>
+                        <tr>
+                            <td>Monthly price</td>
+                            <td><span class="comparison-text">$99</span></td>
+                            <td class="popular-col"><span class="comparison-text">$199</span></td>
+                            <td><span class="comparison-text">$299</span></td>
+                        </tr>
+                        <tr>
+                            <td>Annual price (per month)</td>
+                            <td><span class="comparison-text">$79</span></td>
+                            <td class="popular-col"><span class="comparison-text">$159</span></td>
+                            <td><span class="comparison-text">$239</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         TESTIMONIALS
+         ============================================ -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-label">
+                    <span class="section-label-line"></span>
+                    Testimonials
+                    <span class="section-label-line"></span>
+                </div>
+                <h2 class="section-title">Trusted by contractors across Fraser Valley</h2>
+                <p class="section-subtitle">Hear from real contractors who are growing their business with us.</p>
+            </div>
+
+            <div class="testimonials-grid">
+
+                <div class="testimonial-card animate-on-scroll delay-1">
+                    <div class="testimonial-stars">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <p class="testimonial-quote">Within the first month on the Pro plan, I landed three kitchen renovation jobs worth over $45,000 combined. The leads are real homeowners ready to hire - not tire-kickers. Best marketing investment I've made.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MR</div>
+                        <div class="testimonial-author-info">
+                            <span class="testimonial-author-name">Mike Reynolds</span>
+                            <span class="testimonial-author-company">Reynolds Renovations, Abbotsford</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card animate-on-scroll delay-2">
+                    <div class="testimonial-stars">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <p class="testimonial-quote">I was skeptical about online directories, but Fraser Valley Trades is different. The Featured plan put us on the homepage and our phone hasn't stopped ringing. We've had to hire two more guys just to keep up.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SP</div>
+                        <div class="testimonial-author-info">
+                            <span class="testimonial-author-name">Sarah Patel</span>
+                            <span class="testimonial-author-company">Patel Plumbing & Heating, Chilliwack</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card animate-on-scroll delay-3">
+                    <div class="testimonial-stars">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <p class="testimonial-quote">The performance reports on the Pro plan are gold. I can see exactly which services get the most searches and adjust my marketing. Went from $8K to $22K months in one quarter. Absolute game changer.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JT</div>
+                        <div class="testimonial-author-info">
+                            <span class="testimonial-author-name">James Thompson</span>
+                            <span class="testimonial-author-company">Thompson Electric, Langley</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         FAQ SECTION
+         ============================================ -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-label">
+                    <span class="section-label-line"></span>
+                    FAQ
+                    <span class="section-label-line"></span>
+                </div>
+                <h2 class="section-title">Frequently asked questions</h2>
+                <p class="section-subtitle">Everything you need to know before getting started.</p>
+            </div>
+
+            <div class="faq-grid">
+
+                <div class="faq-item animate-on-scroll delay-1">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        How do leads work?
+                        <span class="faq-question-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            When a homeowner in the Fraser Valley searches for a contractor in your trade and area, they submit a request through our platform. You receive an instant notification via email and SMS with the homeowner's details, project description, and timeline. You can then reach out directly to provide a quote. Basic plans receive up to 5 lead notifications per month, while Pro and Featured plans receive unlimited leads.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-on-scroll delay-2">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Can I cancel anytime?
+                        <span class="faq-question-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Absolutely. There are no long-term contracts or cancellation fees. You can cancel your subscription at any time from your dashboard. If you cancel, you'll retain access to your plan features until the end of your current billing period. We also offer a full 14-day free trial on all plans so you can try risk-free.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-on-scroll delay-3">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        What areas do you cover?
+                        <span class="faq-question-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            We cover the entire Fraser Valley region including Abbotsford, Chilliwack, Langley, Mission, Maple Ridge, Harrison, Agassiz, Hope, and surrounding communities. When you set up your profile, you select your specific service areas so you only receive leads from homeowners in areas you're willing to work in.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-on-scroll delay-4">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        How do I get verified?
+                        <span class="faq-question-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            During signup, we verify your business license, insurance, and WorkSafeBC coverage. The process typically takes 1-2 business days. Once verified, you receive a "Verified Contractor" badge on your profile, which significantly increases homeowner trust and inquiry rates. All contractors on our platform must maintain valid credentials.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-on-scroll delay-5">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Do you guarantee leads?
+                        <span class="faq-question-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            While we cannot guarantee a specific number of leads (since it depends on your trade, area, and seasonal demand), we can tell you that our Pro and Featured contractors average 15-30 qualified leads per month. If you don't receive any leads in your first 30 days, we'll extend your trial for an additional month at no charge. Our goal is to ensure every contractor sees real ROI.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         CTA SECTION
+         ============================================ -->
+    <section class="cta-section" id="cta">
+        <div class="cta-content animate-on-scroll">
+            <h2>Ready to grow? Start your free <em>14-day trial</em></h2>
+            <p>No credit card required. Set up your profile in under 5 minutes and start receiving leads from Fraser Valley homeowners today.</p>
+            <div class="cta-buttons">
+                <button class="btn-cta-primary" onclick="handleCheckout('pro', event)">
+                    Start Free Trial
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+                <a href="#pricing" class="btn-cta-secondary">
+                    Compare Plans
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                </a>
+            </div>
+            <div class="cta-trust">
+                <span class="cta-trust-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    SSL Secured
+                </span>
+                <span class="cta-trust-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Cancel Anytime
+                </span>
+                <span class="cta-trust-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                    No Credit Card Required
+                </span>
+                <span class="cta-trust-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Setup in 5 Minutes
+                </span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="navbar-logo" style="margin-bottom: 0.5rem;">
+                        <div class="navbar-logo-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/></svg>
+                        </div>
+                        <div class="navbar-logo-text">Fraser Valley <span>Trades</span></div>
+                    </a>
+                    <p class="footer-brand-desc">Connecting Fraser Valley homeowners with trusted, verified local contractors since 2024.</p>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">For Homeowners</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#trades">Browse Trades</a></li>
+                        <li><a href="index.html#how-it-works">How It Works</a></li>
+                        <li><a href="#">Get Quotes</a></li>
+                        <li><a href="#">Write a Review</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">For Contractors</h4>
+                    <ul class="footer-links">
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="#">List Your Business</a></li>
+                        <li><a href="#">Contractor Dashboard</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="footer-bottom-text">&copy; 2026 Fraser Valley Trades. All rights reserved.</span>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ============================================
+         JAVASCRIPT
+         ============================================ -->
+    <script>
+        // =========================================
+        // STRIPE INTEGRATION
+        // =========================================
+
+        // ============================================================
+        // STRIPE CONFIG
+        // TODO: Replace with your actual Stripe publishable key
+        // Get it from https://dashboard.stripe.com/apikeys
+        // Leave this placeholder during development — checkout will
+        // show an informative alert instead of redirecting to Stripe.
+        // ============================================================
+        const STRIPE_PUBLISHABLE_KEY = 'pk_test_YOUR_PUBLISHABLE_KEY_HERE';
+
+        // Initialize Stripe (uncomment when you have your key)
+        // const stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
+
+        /**
+         * Handles the checkout process for a given pricing tier.
+         * Creates a Stripe Checkout session via the backend, then
+         * redirects the user to Stripe's hosted checkout page.
+         *
+         * @param {string} tier - 'basic', 'pro', or 'featured'
+         */
+        async function handleCheckout(tier, e) {
+            const btn = (e && e.currentTarget) || document.activeElement;
+            btn.classList.add('loading');
+            btn.disabled = true;
+
+            // Determine if annual pricing is selected
+            const isAnnual = document.querySelector('.pricing-toggle-btn:last-of-type').classList.contains('active');
+            const billingPeriod = isAnnual ? 'annual' : 'monthly';
+
+            try {
+                // Call our backend to create a Stripe Checkout session
+                const response = await fetch('/api/create-checkout-session', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        tier: tier,
+                        billingPeriod: billingPeriod,
+                    }),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to create checkout session');
+                }
+
+                const session = await response.json();
+
+                // Redirect to Stripe Checkout
+                // Uncomment when Stripe is configured:
+                // const result = await stripe.redirectToCheckout({
+                //     sessionId: session.id,
+                // });
+                //
+                // if (result.error) {
+                //     throw new Error(result.error.message);
+                // }
+
+                // Temporary: show alert for demo purposes
+                alert(`Stripe Checkout would open for the ${tier.toUpperCase()} plan (${billingPeriod} billing).\n\nTo enable real payments:\n1. Add your Stripe keys\n2. Start the backend server\n3. Uncomment the stripe.redirectToCheckout call`);
+
+            } catch (error) {
+                console.error('Checkout error:', error);
+                alert('Something went wrong. Please try again or contact support.');
+            } finally {
+                btn.classList.remove('loading');
+                btn.disabled = false;
+            }
+        }
+
+
+        // =========================================
+        // PRICING TOGGLE (Monthly / Annual)
+        // =========================================
+        function togglePricing(period) {
+            const buttons = document.querySelectorAll('.pricing-toggle-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            if (period === 'monthly') {
+                buttons[0].classList.add('active');
+            } else {
+                buttons[1].classList.add('active');
+            }
+
+            const priceElements = document.querySelectorAll('.price-value');
+            priceElements.forEach(el => {
+                const target = period === 'annual' ? el.dataset.annual : el.dataset.monthly;
+                // Animate price change
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-10px)';
+                setTimeout(() => {
+                    el.textContent = target;
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 150);
+            });
+        }
+
+
+        // =========================================
+        // FAQ ACCORDION
+        // =========================================
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const isOpen = item.classList.contains('open');
+
+            // Close all other items
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('open');
+            });
+
+            // Toggle current
+            if (!isOpen) {
+                item.classList.add('open');
+            }
+        }
+
+
+        // =========================================
+        // NAVBAR SCROLL EFFECT
+        // =========================================
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const scrollY = window.scrollY;
+
+            if (scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            lastScroll = scrollY;
+        });
+
+
+        // =========================================
+        // SCROLL ANIMATIONS (Intersection Observer)
+        // =========================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+
+        // =========================================
+        // MOBILE MENU TOGGLE
+        // =========================================
+        function toggleMobileMenu() {
+            const toggle = document.getElementById('mobileToggle');
+            const links = document.querySelector('.navbar-links');
+
+            toggle.classList.toggle('active');
+
+            if (links.style.display === 'flex') {
+                links.style.display = 'none';
+            } else {
+                links.style.display = 'flex';
+                links.style.flexDirection = 'column';
+                links.style.position = 'absolute';
+                links.style.top = '72px';
+                links.style.left = '0';
+                links.style.right = '0';
+                links.style.background = 'rgba(15, 23, 42, 0.98)';
+                links.style.padding = '1.5rem 2rem';
+                links.style.borderBottom = '1px solid rgba(255,255,255,0.06)';
+                links.style.gap = '1rem';
+            }
+        }
+
+
+        // =========================================
+        // SMOOTH PRICE VALUE TRANSITION
+        // =========================================
+        document.querySelectorAll('.price-value').forEach(el => {
+            el.style.transition = 'opacity 0.15s ease, transform 0.15s ease';
+            el.style.display = 'inline-block';
+        });
+    </script>
+
+</body>
+</html>

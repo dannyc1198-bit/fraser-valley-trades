@@ -1,0 +1,107 @@
+{
+  "name": "Fraser Valley Trades - Lead Capture",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fvt-leads",
+        "responseMode": "responseNode",
+        "options": { "rawBody": false }
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "fvt-leads"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "set-id", "name": "leadId", "value": "={{ 'FVT-' + Date.now() + '-' + Math.random().toString(36).substring(2, 7) }}", "type": "string" },
+            { "id": "set-firstName", "name": "firstName", "value": "={{ $json.body.firstName }}", "type": "string" },
+            { "id": "set-lastName", "name": "lastName", "value": "={{ $json.body.lastName }}", "type": "string" },
+            { "id": "set-phone", "name": "phone", "value": "={{ $json.body.phone }}", "type": "string" },
+            { "id": "set-email", "name": "email", "value": "={{ $json.body.email }}", "type": "string" },
+            { "id": "set-service", "name": "service", "value": "={{ $json.body.service || 'N/A' }}", "type": "string" },
+            { "id": "set-description", "name": "description", "value": "={{ $json.body.description || '' }}", "type": "string" },
+            { "id": "set-urgency", "name": "urgency", "value": "={{ $json.body.urgency || 'medium' }}", "type": "string" },
+            { "id": "set-contractor", "name": "contractorName", "value": "={{ $json.body.contractorName || 'Not specified' }}", "type": "string" },
+            { "id": "set-submittedAt", "name": "submittedAt", "value": "={{ $json.body.submittedAt || new Date().toISOString() }}", "type": "string" },
+            { "id": "set-source", "name": "source", "value": "={{ $json.body.source || 'Direct' }}", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-fields",
+      "name": "Prepare Lead Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "value": "YOUR_GOOGLE_SHEET_ID_HERE", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "Leads", "mode": "name" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Lead ID": "={{ $json.leadId }}",
+            "First Name": "={{ $json.firstName }}",
+            "Last Name": "={{ $json.lastName }}",
+            "Phone": "={{ $json.phone }}",
+            "Email": "={{ $json.email }}",
+            "Service": "={{ $json.service }}",
+            "Description": "={{ $json.description }}",
+            "Urgency": "={{ $json.urgency }}",
+            "Contractor": "={{ $json.contractorName }}",
+            "Submitted At": "={{ $json.submittedAt }}",
+            "Source": "={{ $json.source }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "google-sheets",
+      "name": "Store to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [680, 200]
+    },
+    {
+      "parameters": {
+        "fromEmail": "noreply@fraservalleytrades.com",
+        "toEmail": "leads@fraservalleytrades.com",
+        "subject": "={{ ['high', 'emergency'].includes($json.urgency) ? '[URGENT] ' : '' }}New Lead: {{ $json.firstName }} {{ $json.lastName }} — {{ $json.service }}",
+        "emailType": "html",
+        "html": "=<h2>New Quote Request — Fraser Valley Trades</h2><p><strong>Name:</strong> {{ $json.firstName }} {{ $json.lastName }}</p><p><strong>Phone:</strong> {{ $json.phone }}</p><p><strong>Email:</strong> {{ $json.email }}</p><p><strong>Service:</strong> {{ $json.service }}</p><p><strong>Urgency:</strong> {{ $json.urgency }}</p><p><strong>Contractor:</strong> {{ $json.contractorName }}</p><p><strong>Description:</strong> {{ $json.description }}</p>",
+        "options": {}
+      },
+      "id": "send-email",
+      "name": "Send Email Notification",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [680, 400]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"success\": true, \"message\": \"Lead received successfully\", \"leadId\": \"{{ $json.leadId }}\" }",
+        "options": { "responseCode": 201, "responseHeaders": { "entries": [{ "name": "Access-Control-Allow-Origin", "value": "*" }] } }
+      },
+      "id": "respond-webhook",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [900, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": { "main": [[{ "node": "Prepare Lead Data", "type": "main", "index": 0 }]] },
+    "Prepare Lead Data": { "main": [[{ "node": "Store to Google Sheets", "type": "main", "index": 0 }, { "node": "Send Email Notification", "type": "main", "index": 0 }]] },
+    "Store to Google Sheets": { "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]] },
+    "Send Email Notification": { "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+scraper/node_modules/
+
+# Environment files (contain secrets)
+.env
+backend/.env
+scraper/.env
+
+# Leads data
+backend/leads.json
+leads.json
+
+# Scraped data
+scraper/contractors.json
+contractors-data.js
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Windows reserved filenames
+nul
+nul.*
