@@ -8,9 +8,10 @@ scraper/node_modules/
 backend/.env
 scraper/.env
 
-# Leads data
+# Leads / outreach data (contains real contact info)
 backend/leads.json
 leads.json
+outreach-list.csv
 
 # Scraped data
 scraper/contractors.json
