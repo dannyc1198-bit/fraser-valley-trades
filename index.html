@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fraser Valley Trades — Find Trusted Local Contractors</title>
+  <title>Fraser Valley Trades â€” Find Trusted Local Contractors</title>
   <meta name="description" content="Connect with verified, top-rated contractors in Fraser Valley, BC. Get free quotes from roofers, plumbers, electricians, deck builders and more.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -810,7 +810,7 @@
       box-shadow: 0 2px 8px rgba(245, 158, 11, 0.08);
     }
     .area-link::after {
-      content: '→';
+      content: 'â†’';
       margin-left: auto;
       opacity: 0;
       transform: translateX(-8px);
@@ -1175,6 +1175,13 @@
         </div>
         <h1 class="animate-up delay-1">Find <em>trusted</em> local trades in the Fraser Valley</h1>
         <p class="hero-sub animate-up delay-2">Connect with verified, top-rated contractors for your next home project. Free quotes from roofers, plumbers, electricians, and more.</p>
+
+        <div class="hero-cta-row animate-up delay-3" style="margin-bottom: 20px;">
+          <a href="/contractor-signup.html" class="btn-list-business" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; background: var(--amber-500); color: var(--slate-900); border-radius: 14px; font-family: var(--font-body); font-size: 16px; font-weight: 800; text-decoration: none; transition: all 0.2s; letter-spacing: 0.01em; box-shadow: 0 4px 20px rgba(245, 158, 11, 0.35);">
+            🏗️ List Your Business →
+          </a>
+          <span style="color: var(--slate-500); font-size: 13px; margin-left: 16px;">Free for 30 days · $99/mo after</span>
+        </div>
 
         <div class="search-box animate-up delay-3">
           <div class="search-field">
@@ -1711,7 +1718,7 @@
     });
 
     // ============================================================
-    // SEARCH — Redirects to appropriate SEO page when both fields
+    // SEARCH â€” Redirects to appropriate SEO page when both fields
     // are selected, otherwise scrolls to the trades section.
     // ============================================================
     const TRADE_SLUG_MAP = {
@@ -1786,13 +1793,13 @@
     // TODO: Replace with your actual n8n webhook URL when deployed
     // ============================================================
     const WEBHOOK_CONFIG = {
-      // PRIMARY: n8n webhook — replace URL with your n8n instance
+      // PRIMARY: n8n webhook â€” replace URL with your n8n instance
       n8nWebhookUrl: 'https://your-n8n-instance.com/webhook/fvt-leads',
       // FALLBACK: local Express backend
       localBackendUrl: 'http://localhost:3001/api/leads'
     };
 
-    // Form submission — posts to n8n webhook, falls back to local backend
+    // Form submission â€” posts to n8n webhook, falls back to local backend
     async function submitQuote(e) {
       e.preventDefault();
       const btn = e.target.querySelector('.btn-submit');
@@ -1913,14 +1920,16 @@
     ============================================================
     VAPI AI Voice Agent
     ============================================================
-    TODO: Replace YOUR_VAPI_PUBLIC_KEY_HERE with your actual
+    TODO: Replace 2a9fa2cb-8916-41d9-93b4-37567c876bde with your actual
     public key from https://dashboard.vapi.ai
-    Leave this placeholder during development — the widget will
+    Leave this placeholder during development â€” the widget will
     gracefully handle the missing key with a console warning.
     ============================================================
   -->
   <script src="https://cdn.jsdelivr.net/gh/VapiAI/html-script-tag@latest/dist/assets/index.js" defer></script>
-  <script src="vapi-widget.js" data-vapi-public-key="YOUR_VAPI_PUBLIC_KEY_HERE" defer></script>
+  <script src="vapi-widget.js" data-vapi-public-key="2a9fa2cb-8916-41d9-93b4-37567c876bde" data-vapi-assistant-id="dffc7287-c78f-45c6-a4ad-8da3e4ce3b67" defer></script>
 
 </body>
 </html>
+
+
